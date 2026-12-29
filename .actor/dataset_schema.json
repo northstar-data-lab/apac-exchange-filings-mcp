@@ -1,0 +1,34 @@
+{
+  "actorSpecification": 1,
+  "fields": {},
+  "views": {
+    "overview": {
+      "title": "Overview",
+      "transformation": {
+        "fields": [
+          "market",
+          "exchange",
+          "publishedAtIso",
+          "ticker",
+          "companyName",
+          "category",
+          "title",
+          "documentUrl"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "market": { "label": "Market", "format": "text" },
+          "exchange": { "label": "Exchange", "format": "text" },
+          "publishedAtIso": { "label": "Published", "format": "text" },
+          "ticker": { "label": "Ticker", "format": "text" },
+          "companyName": { "label": "Company", "format": "text" },
+          "category": { "label": "Category", "format": "text" },
+          "title": { "label": "Headline", "format": "text" },
+          "documentUrl": { "label": "Document", "format": "link" }
+        }
+      }
+    }
+  }
+}

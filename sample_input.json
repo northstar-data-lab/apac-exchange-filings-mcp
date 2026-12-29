@@ -1,0 +1,8 @@
+{
+  "mode": "unified_apac_disclosures",
+  "hkexStockCodes": [
+    "00700"
+  ],
+  "lookbackDays": 14,
+  "maxItems": 10
+}

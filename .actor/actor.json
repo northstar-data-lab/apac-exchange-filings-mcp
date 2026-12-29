@@ -1,0 +1,18 @@
+{
+  "actorSpecification": 1,
+  "name": "apac-exchange-filings-mcp",
+  "title": "APAC Exchange Filings MCP: HKEXnews & TWSE Disclosures",
+  "description": "Zero-proxy unified APAC regulatory filings & material corporate announcements MCP Actor covering Hong Kong HKEXnews (SEHK/GEM with ticker lookup & PDF links) and Taiwan TWSE OpenAPI in normalized JSON.",
+  "version": "1.0",
+  "meta": {
+    "templateId": "python-start"
+  },
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "dockerfile": "../Dockerfile",
+  "minMemoryMbytes": 128,
+  "maxMemoryMbytes": 512,
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  }
+}

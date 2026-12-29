@@ -1,0 +1,18 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "APAC Exchange Filings MCP Output",
+  "description": "Normalized HKEXnews and TWSE corporate regulatory filings plus run diagnostics.",
+  "type": "object",
+  "properties": {
+    "records": {
+      "type": "string",
+      "title": "Extracted Exchange Filings (Dataset)",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    },
+    "runSummary": {
+      "type": "string",
+      "title": "Run Summary & Diagnostics (JSON)",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/OUTPUT"
+    }
+  }
+}

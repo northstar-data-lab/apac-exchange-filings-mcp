@@ -1,0 +1,90 @@
+{
+  "title": "APAC Exchange Filings MCP Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "mode": {
+      "title": "Exchange Filings Mode",
+      "type": "string",
+      "description": "Choose whether to query HKEXnews + TWSE together in one unified APAC stream, or focus on HKEXnews (Hong Kong) or TWSE (Taiwan) individually.",
+      "enum": [
+        "unified_apac_disclosures",
+        "hkex_filings",
+        "twse_material_announcements"
+      ],
+      "enumTitles": [
+        "Unified APAC Disclosures (HKEXnews + TWSE Combined)",
+        "HKEXnews Regulatory Filings (Hong Kong SEHK / GEM)",
+        "TWSE Material Corporate Announcements (Taiwan)"
+      ],
+      "default": "unified_apac_disclosures",
+      "editor": "select"
+    },
+    "hkexStockCodes": {
+      "title": "HKEX Stock Codes (Optional, e.g., 00700, 09988, 00005)",
+      "type": "array",
+      "description": "Optional Hong Kong stock codes (automatically zero-padded to 5 digits and resolved via HKEX active stock list). Leave empty to fetch latest market-wide filings.",
+      "editor": "stringList",
+      "prefill": [
+        "00700"
+      ]
+    },
+    "hkexMarket": {
+      "title": "HKEX Board (SEHK or GEM)",
+      "type": "string",
+      "description": "Choose HKEX Main Board (SEHK) or GEM board.",
+      "enum": [
+        "SEHK",
+        "GEM"
+      ],
+      "enumTitles": [
+        "Main Board (SEHK)",
+        "GEM Board"
+      ],
+      "default": "SEHK",
+      "editor": "select"
+    },
+    "twseTickers": {
+      "title": "TWSE Stock Tickers (Optional, e.g., 2330, 2317, 2454)",
+      "type": "array",
+      "description": "Optional Taiwan TWSE ticker codes to filter material announcements. Leave empty to include all latest TWSE announcements.",
+      "editor": "stringList"
+    },
+    "keywords": {
+      "title": "Title / Content Keywords Filter (Optional)",
+      "type": "array",
+      "description": "Optional case-insensitive keywords matched against company name, filing title, category, or summary (e.g., buyback, dividend, earnings, acquisition).",
+      "editor": "stringList"
+    },
+    "lookbackDays": {
+      "title": "HKEX Lookback Window (Days)",
+      "type": "integer",
+      "description": "Number of recent calendar days to query on HKEXnews when fromDate/toDate are not set.",
+      "default": 7,
+      "minimum": 1,
+      "maximum": 90,
+      "editor": "number"
+    },
+    "fromDate": {
+      "title": "Start Date (Optional, YYYY-MM-DD)",
+      "type": "string",
+      "description": "Optional inclusive start date (YYYY-MM-DD) for HKEXnews / TWSE filings.",
+      "editor": "textfield"
+    },
+    "toDate": {
+      "title": "End Date (Optional, YYYY-MM-DD)",
+      "type": "string",
+      "description": "Optional inclusive end date (YYYY-MM-DD) for HKEXnews / TWSE filings.",
+      "editor": "textfield"
+    },
+    "maxItems": {
+      "title": "Maximum Records to Return",
+      "type": "integer",
+      "description": "Cap total Dataset records pushed to control Pay-Per-Event spend (0 = no cap).",
+      "default": 25,
+      "minimum": 0,
+      "maximum": 500,
+      "editor": "number"
+    }
+  }
+}

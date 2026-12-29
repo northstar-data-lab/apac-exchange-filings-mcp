@@ -1,0 +1,7 @@
+{
+  "record-extracted": {
+    "eventTitle": "APAC Exchange Filing Record Extracted",
+    "eventDescription": "Charged per normalized HKEXnews or TWSE regulatory filing/announcement record returned.",
+    "eventPriceUsd": 0.01
+  }
+}
